@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import "../style/interview.scss";
 
 import { useInterview } from "../hooks/useInterview.js";
+import { useAuth } from "../../auth/hooks/useAuth.js";
 import { useNavigate, useParams } from "react-router";
 
 // ============================================
@@ -184,10 +185,13 @@ const RoadMapDay = ({ day }) => (
 // MAIN INTERVIEW COMPONENT
 // ============================================
 
-const Interview = ({ logout }) => {
+const Interview = () => {
 
     const navigate = useNavigate();
     const { interviewId } = useParams();
+
+    // Get logout function from AuthContext
+    const { handleLogout: logout } = useAuth();
 
     const [activeNav, setActiveNav] = useState("technical");
 
@@ -221,7 +225,9 @@ const Interview = ({ logout }) => {
             const pdfBlob = await getResumePdf(interviewId);
 
             if (!(pdfBlob instanceof Blob)) {
-                throw new Error("Invalid PDF response received from server.");
+                throw new Error(
+                    "Invalid PDF response received from server."
+                );
             }
 
             if (pdfBlob.size === 0) {
@@ -239,7 +245,7 @@ const Interview = ({ logout }) => {
             link.click();
             link.remove();
 
-            // Delay cleanup to allow the browser to start downloading.
+            // Cleanup after browser starts downloading.
             window.setTimeout(() => {
                 window.URL.revokeObjectURL(pdfUrl);
             }, 1000);
@@ -267,18 +273,23 @@ const Interview = ({ logout }) => {
 
         if (typeof logout !== "function") {
             setLogoutError(
-                "Logout function is not connected. Please connect your authentication context."
+                "Logout function is not connected to AuthContext."
             );
             return;
         }
 
         try {
+
             setLogoutError("");
             setLogoutLoading(true);
 
+            // Call logout API through AuthContext
             await logout();
 
-            navigate("/login", { replace: true });
+            // Redirect after successful logout
+            navigate("/login", {
+                replace: true
+            });
 
         } catch (error) {
 
