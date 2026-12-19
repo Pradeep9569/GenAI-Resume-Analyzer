@@ -1,48 +1,78 @@
+
 @use 'sass:color';
 
-// ── Shared Variables (mirrors home.scss theme) ────────────────────────────────
+// ============================================
+// THEME VARIABLES
+// ============================================
+
 $bg-page: #0d1117;
 $bg-card: #161b22;
 $bg-panel: #1c2230;
 $bg-input: #1e2535;
 $border-color: #2a3348;
+
 $text-primary: #e6edf3;
 $text-muted: #7d8590;
-$accent: #ff2d78;
-$font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-// severity palette
+$accent: #ff2d78;
+
 $severity-high: #ff4d4d;
 $severity-medium: #f5a623;
 $severity-low: #3fb950;
 
-*::-webkit-scrollbar {
-    display: none;
-}
+$font-stack: system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
 
-// ── Page Shell ────────────────────────────────────────────────────────────────
-.interview-page {
-    width: 100%;
-    min-height: 100vh;
-    background-color: $bg-page;
-    color: $text-primary;
-    font-family: $font-stack;
-    display: flex;
-    align-items: stretch;
-    padding: 1.5rem;
+// ============================================
+// GLOBAL
+// ============================================
+
+.interview-page,
+.interview-page * {
     box-sizing: border-box;
 }
 
-// ── 3-Column Layout ───────────────────────────────────────────────────────────
+.interview-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: $bg-page !important;
+    color: $text-primary !important;
+    font-family: $font-stack;
+
+    display: flex;
+    align-items: stretch;
+
+    padding: 1.5rem;
+}
+
+.interview-page *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.interview-page *::-webkit-scrollbar-thumb {
+    background: #39445a;
+    border-radius: 10px;
+}
+
+// ============================================
+// MAIN LAYOUT
+// ============================================
+
 .interview-layout {
     display: flex;
     width: 100%;
-    max-width: 1280px;
+    max-width: 1500px;
+    min-height: calc(100vh - 3rem);
+
     margin: 0 auto;
-    background-color: $bg-card;
+
+    background-color: $bg-card !important;
     border: 1px solid $border-color;
     border-radius: 1rem;
+
     justify-content: space-between;
+    overflow: hidden;
 }
 
 .interview-divider {
@@ -51,25 +81,32 @@ $severity-low: #3fb950;
     flex-shrink: 0;
 }
 
-// ── Left Nav ─────────────────────────────────────────────────────────────────
+// ============================================
+// LEFT NAVIGATION
+// ============================================
+
 .interview-nav {
     width: 220px;
+    min-width: 220px;
     flex-shrink: 0;
+
     padding: 1.75rem 1rem;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.25rem;
+    gap: 1rem;
 
-
-
+    background-color: $bg-card !important;
 
     &__label {
         font-size: 0.7rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: $text-muted;
+
+        color: $text-muted !important;
+
         padding: 0 0.75rem;
         margin-bottom: 0.5rem;
     }
@@ -78,26 +115,32 @@ $severity-low: #3fb950;
         display: flex;
         align-items: center;
         gap: 0.6rem;
+
         width: 100%;
-        padding: 0.65rem 0.75rem;
-        background: none;
+        padding: 0.75rem;
+
+        background: transparent !important;
         border: none;
         border-radius: 0.5rem;
-        color: $text-muted;
+
+        color: $text-muted !important;
+
         font-family: $font-stack;
-        font-size: 0.875rem;
+        font-size: 0.9rem;
+
         cursor: pointer;
         text-align: left;
-        transition: background-color 0.15s, color 0.15s;
+
+        transition: all 0.2s ease;
 
         &:hover {
-            background-color: $bg-panel;
-            color: $text-primary;
+            background-color: $bg-panel !important;
+            color: $text-primary !important;
         }
 
         &--active {
-            background-color: rgba($accent, 0.1);
-            color: $accent;
+            background-color: rgba($accent, 0.12) !important;
+            color: $accent !important;
 
             .interview-nav__icon svg {
                 stroke: $accent;
@@ -112,174 +155,334 @@ $severity-low: #3fb950;
     }
 }
 
-// ── Center Content ────────────────────────────────────────────────────────────
+// ============================================
+// LOGOUT BUTTON
+// ============================================
+
+.interview-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+
+    width: 100%;
+    padding: 0.8rem 1rem;
+
+    border: 1px solid rgba($severity-high, 0.3);
+    border-radius: 0.6rem;
+
+    background-color: rgba($severity-high, 0.08) !important;
+    color: $severity-high !important;
+
+    font-family: $font-stack;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: rgba($severity-high, 0.18) !important;
+        border-color: $severity-high;
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+// ============================================
+// CENTER CONTENT
+// ============================================
+
 .interview-content {
     flex: 1;
-    padding: 1.75rem 2rem;
+    min-width: 0;
+
+    padding: 1.75rem 2rem 5rem;
+
     overflow-y: auto;
-    min-height: initial;
     max-height: calc(100vh - 3rem);
-    padding-bottom: 5rem;
-    align-items: flex-start;
 
-
-
-
-
-
-
+    background-color: $bg-card !important;
+    color: $text-primary !important;
 
     section {
         min-height: 100%;
     }
 }
 
+// ============================================
+// CONTENT HEADER
+// ============================================
+
 .content-header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 0.75rem;
+
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
+
     border-bottom: 1px solid $border-color;
 
     h2 {
-        font-size: 1.1rem;
+        font-size: 1.25rem;
         font-weight: 700;
-        color: $text-primary;
+
+        color: $text-primary !important;
+
         margin: 0;
     }
 
     &__count {
         font-size: 0.8rem;
-        color: $text-muted;
-        background-color: $bg-panel;
-        padding: 0.15rem 0.6rem;
+
+        color: $text-muted !important;
+        background-color: $bg-panel !important;
+
+        padding: 0.25rem 0.7rem;
+
         border-radius: 2rem;
         border: 1px solid $border-color;
     }
 }
 
-// ── Question Cards ────────────────────────────────────────────────────────────
+// ============================================
+// QUESTION LIST
+// ============================================
+
 .q-list {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
+
+    width: 100%;
 }
 
+// ============================================
+// QUESTION CARDS
+// ============================================
+
 .q-card {
-    background-color: $bg-panel;
+    width: 100%;
+
+    background-color: $bg-panel !important;
+    color: $text-primary !important;
+
     border: 1px solid $border-color;
-    border-radius: 0.6rem;
+    border-radius: 0.7rem;
+
     overflow: hidden;
-    transition: border-color 0.2s;
+
+    transition: border-color 0.2s ease;
 
     &:hover {
-        border-color: color.adjust($border-color, $lightness: 8%);
+        border-color: color.adjust($border-color, $lightness: 12%);
     }
+
+    // Question Header
 
     &__header {
         display: flex;
         align-items: flex-start;
         gap: 0.75rem;
-        padding: 0.9rem 1rem;
+
+        width: 100%;
+        padding: 1rem;
+
+        background-color: $bg-panel !important;
+        color: $text-primary !important;
+
         cursor: pointer;
         user-select: none;
     }
 
+    // Question Number
+
     &__index {
         flex-shrink: 0;
-        font-size: 0.7rem;
+
+        font-size: 0.75rem;
         font-weight: 700;
-        color: $accent;
-        background-color: rgba($accent, 0.1);
-        border: 1px solid rgba($accent, 0.2);
-        border-radius: 0.3rem;
-        padding: 0.15rem 0.4rem;
+
+        color: $accent !important;
+        background-color: rgba($accent, 0.12) !important;
+
+        border: 1px solid rgba($accent, 0.25);
+        border-radius: 0.35rem;
+
+        padding: 0.2rem 0.5rem;
         margin-top: 2px;
     }
 
+    // Main Question Text
+
     &__question {
         flex: 1;
+        min-width: 0;
+
         margin: 0;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: $text-primary;
-        line-height: 1.5;
+
+        font-size: 0.95rem;
+        font-weight: 600;
+
+        color: #f1f5f9 !important;
+        opacity: 1 !important;
+
+        line-height: 1.6;
+        overflow-wrap: anywhere;
     }
+
+    // Chevron
 
     &__chevron {
         flex-shrink: 0;
-        color: $text-muted;
-        transition: transform 0.2s;
+
+        color: $text-muted !important;
+
+        transition: transform 0.2s ease;
         margin-top: 2px;
 
         &--open {
             transform: rotate(180deg);
-            color: $accent;
+            color: $accent !important;
+        }
+
+        svg {
+            stroke: currentColor;
         }
     }
 
+    // Expanded Body
+
     &__body {
-        padding: 0 1rem 1rem;
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 0.9rem;
+
+        padding: 1rem;
+
+        background-color: $bg-card !important;
+        color: $text-primary !important;
+
         border-top: 1px solid $border-color;
-        padding-top: 0.75rem;
     }
+
+    // Intention and Answer Sections
 
     &__section {
         display: flex;
         flex-direction: column;
-        gap: 0.4rem;
+        gap: 0.45rem;
+
+        background: transparent !important;
 
         p {
             margin: 0;
-            font-size: 0.835rem;
-            color: color.adjust($text-muted, $lightness: 15%);
-            line-height: 1.6;
+
+            font-size: 0.88rem;
+            line-height: 1.7;
+
+            color: #d1d5db !important;
+            opacity: 1 !important;
+
+            overflow-wrap: anywhere;
         }
     }
 
+    // Section Tags
+
     &__tag {
-        font-size: 0.68rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0.15rem 0.5rem;
-        border-radius: 0.25rem;
         width: fit-content;
 
+        font-size: 0.7rem;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+
+        padding: 0.2rem 0.55rem;
+        border-radius: 0.3rem;
+
         &--intention {
-            color: #a78bfa;
-            background-color: rgba(#a78bfa, 0.1);
-            border: 1px solid rgba(#a78bfa, 0.2);
+            color: #c4b5fd !important;
+            background-color: rgba(#a78bfa, 0.12) !important;
+            border: 1px solid rgba(#a78bfa, 0.25);
         }
 
         &--answer {
-            color: #3fb950;
-            background-color: rgba(#3fb950, 0.1);
-            border: 1px solid rgba(#3fb950, 0.2);
+            color: #4ade80 !important;
+            background-color: rgba(#3fb950, 0.12) !important;
+            border: 1px solid rgba(#3fb950, 0.25);
         }
     }
 }
 
-// ── Road Map ──────────────────────────────────────────────────────────────────
+// ============================================
+// QUESTION TEXT OVERRIDE
+// Prevent global CSS from making text white
+// on white backgrounds.
+// ============================================
+
+.interview-page .q-card,
+.interview-page .q-card * {
+    opacity: 1;
+}
+
+.interview-page .q-card__question,
+.interview-page .q-card__header p,
+.interview-page .q-card__body p {
+    color: #e6edf3 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+}
+
+.interview-page .q-card__header {
+    background: $bg-panel !important;
+}
+
+.interview-page .q-card__body {
+    background: $bg-card !important;
+}
+
+// ============================================
+// ROAD MAP
+// ============================================
+
 .roadmap-list {
     display: flex;
     flex-direction: column;
     gap: 0;
+
     position: relative;
 
-    // vertical timeline line
     &::before {
         content: '';
+
         position: absolute;
+
         left: 28px;
         top: 0;
         bottom: 0;
+
         width: 2px;
-        background: linear-gradient(to bottom, $accent, rgba($accent, 0.1));
+
+        background: linear-gradient(
+            to bottom,
+            $accent,
+            rgba($accent, 0.1)
+        );
+
         border-radius: 1px;
     }
 }
@@ -288,18 +491,24 @@ $severity-low: #3fb950;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+
     padding: 0.75rem 0 0.75rem 3.5rem;
+
     position: relative;
 
-    // dot on timeline
     &::before {
         content: '';
+
         position: absolute;
+
         left: 21px;
         top: 1.05rem;
+
         width: 14px;
         height: 14px;
+
         border-radius: 50%;
+
         background-color: $bg-card;
         border: 2px solid $accent;
     }
@@ -307,70 +516,98 @@ $severity-low: #3fb950;
     &__header {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 0.6rem;
     }
 
     &__badge {
         font-size: 0.7rem;
         font-weight: 700;
-        color: $accent;
+
+        color: $accent !important;
         background-color: rgba($accent, 0.1);
+
         border: 1px solid rgba($accent, 0.25);
-        padding: 0.1rem 0.5rem;
+
+        padding: 0.15rem 0.5rem;
         border-radius: 2rem;
     }
 
     &__focus {
         margin: 0;
+
         font-size: 0.95rem;
         font-weight: 600;
-        color: $text-primary;
+
+        color: $text-primary !important;
     }
 
     &__tasks {
         list-style: none;
+
         margin: 0;
         padding: 0;
+
         display: flex;
         flex-direction: column;
-        gap: 0.35rem;
+        gap: 0.4rem;
 
         li {
             display: flex;
             align-items: flex-start;
             gap: 0.5rem;
-            font-size: 0.845rem;
-            color: color.adjust($text-muted, $lightness: 12%);
-            line-height: 1.5;
+
+            font-size: 0.87rem;
+
+            color: #c9d1d9 !important;
+
+            line-height: 1.6;
         }
     }
 
     &__bullet {
         flex-shrink: 0;
+
         width: 5px;
         height: 5px;
+
         border-radius: 50%;
+
         background-color: $text-muted;
+
         margin-top: 8px;
     }
 }
 
-// ── Right Sidebar ─────────────────────────────────────────────────────────────
+// ============================================
+// RIGHT SIDEBAR
+// ============================================
+
 .interview-sidebar {
     width: 240px;
+    min-width: 240px;
     flex-shrink: 0;
+
     padding: 1.75rem 1.25rem;
+
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+
+    background-color: $bg-card !important;
 }
 
 .sidebar-divider {
     height: 1px;
+    width: 100%;
+
     background-color: $border-color;
 }
 
-// Match Score
+// ============================================
+// MATCH SCORE
+// ============================================
+
 .match-score {
     display: flex;
     flex-direction: column;
@@ -380,21 +617,27 @@ $severity-low: #3fb950;
     &__label {
         font-size: 0.75rem;
         font-weight: 600;
+
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: $text-muted;
+
+        color: $text-muted !important;
+
         margin: 0;
         align-self: flex-start;
     }
 
     &__ring {
-        width: 90px;
-        height: 90px;
+        width: 110px;
+        height: 110px;
+
         border-radius: 50%;
+
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+
         border: 4px solid;
 
         &.score--high {
@@ -411,27 +654,34 @@ $severity-low: #3fb950;
     }
 
     &__value {
-        font-size: 1.6rem;
+        font-size: 1.7rem;
         font-weight: 800;
-        color: $text-primary;
+
+        color: $text-primary !important;
         line-height: 1;
     }
 
     &__pct {
-        font-size: 0.75rem;
-        color: $text-muted;
-        margin-top: -2px;
+        font-size: 0.8rem;
+
+        color: $text-muted !important;
+        margin-top: 3px;
     }
 
     &__sub {
         margin: 0;
-        font-size: 0.75rem;
-        color: $severity-low;
+
+        font-size: 0.8rem;
+
+        color: $severity-low !important;
         text-align: center;
     }
 }
 
-// Skill Gaps
+// ============================================
+// SKILL GAPS
+// ============================================
+
 .skill-gaps {
     display: flex;
     flex-direction: column;
@@ -440,9 +690,11 @@ $severity-low: #3fb950;
     &__label {
         font-size: 0.75rem;
         font-weight: 600;
+
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: $text-muted;
+
+        color: $text-muted !important;
         margin: 0;
     }
 
@@ -454,28 +706,119 @@ $severity-low: #3fb950;
 }
 
 .skill-tag {
-    font-size: 0.775rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    padding: 0.3rem 0.7rem;
+
+    padding: 0.4rem 0.7rem;
+
     border-radius: 0.4rem;
     border: 1px solid;
+
     cursor: default;
 
     &--high {
-        color: $severity-high;
+        color: $severity-high !important;
         background-color: rgba($severity-high, 0.1);
         border-color: rgba($severity-high, 0.25);
     }
 
     &--medium {
-        color: $severity-medium;
+        color: $severity-medium !important;
         background-color: rgba($severity-medium, 0.1);
         border-color: rgba($severity-medium, 0.25);
     }
 
     &--low {
-        color: $severity-low;
+        color: $severity-low !important;
         background-color: rgba($severity-low, 0.1);
         border-color: rgba($severity-low, 0.25);
+    }
+}
+
+// ============================================
+// RESPONSIVE DESIGN
+// ============================================
+
+@media (max-width: 1000px) {
+    .interview-layout {
+        flex-wrap: wrap;
+    }
+
+    .interview-nav {
+        width: 100%;
+        min-width: 0;
+
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+
+        padding: 1rem;
+
+        border-bottom: 1px solid $border-color;
+    }
+
+    .interview-sidebar {
+        width: 100%;
+        min-width: 0;
+
+        border-top: 1px solid $border-color;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .interview-content {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .interview-divider {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .interview-page {
+        padding: 0.5rem;
+    }
+
+    .interview-layout {
+        min-height: calc(100vh - 1rem);
+        border-radius: 0.6rem;
+    }
+
+    .interview-nav {
+        padding: 0.8rem;
+    }
+
+    .interview-content {
+        padding: 1.2rem 0.85rem 3rem;
+    }
+
+    .content-header h2 {
+        font-size: 1.05rem;
+    }
+
+    .q-card__header {
+        padding: 0.8rem;
+        gap: 0.5rem;
+    }
+
+    .q-card__question {
+        font-size: 0.85rem;
+    }
+
+    .q-card__body {
+        padding: 0.85rem;
+    }
+
+    .interview-sidebar {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .match-score__ring {
+        width: 90px;
+        height: 90px;
     }
 }
